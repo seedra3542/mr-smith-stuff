@@ -15,7 +15,9 @@ namespace MrSmithPet
         public readonly Node Root = new Node(), Body = new Node(), Torso = new Node(0, 0.95, 0),
             Head = new Node(0, 3.3, 0), Eyes = new Node(), HeadSlot = new Node(0, 0.3, 0), EyesSlot = new Node(0, 0.12, 1.28),
             ArmL = new Node(-0.95, 1.95, 0), ArmR = new Node(0.95, 1.95, 0),
-            LegL = new Node(-0.35, 0.95, 0), LegR = new Node(0.35, 0.95, 0);
+            LegL = new Node(-0.35, 0.95, 0), LegR = new Node(0.35, 0.95, 0),
+            NeckSlot = new Node(0, 2.15, 0), BackSlot = new Node(0, 1.5, -0.5),
+            HandSlot = new Node(0, -0.95, 0.12), FaceSlot = new Node(0, -0.28, 1.26);
 
         static Matrix3D At(double x, double y, double z, double rz = 0) { return Geo.Xf(x, y, z, 0, 0, rz); }
 
@@ -67,6 +69,10 @@ namespace MrSmithPet
             Eyes.Scale.CenterY = 0.12;
             Head.Add(HeadSlot);
             Head.Add(EyesSlot);
+            Head.Add(FaceSlot);
+            Body.Add(NeckSlot);
+            Body.Add(BackSlot);
+            ArmR.Add(HandSlot);
         }
     }
 }
