@@ -1,27 +1,23 @@
-# Mr Smith desktop pet
+# Mr Smith desktop pet (C# / WPF)
 
-Low-poly chibi desktop pet (Electron + Three.js). Always on top, ~80px tall, tilted camera so you see face and body.
+Low-poly chibi desktop pet. Transparent always-on-top window, ~80px tall, tilted camera so you see his face and body.
+Windows only, no Node needed.
 
 ## Run
-```bash
-cd pet && npm install && npm start
-```
-Windows: double-click `run-mr-smith.bat` (installs on first run, then launches without a console window).
-
-Tray icon -> Quit (or click him -> Quit).
+Double-click `run-mr-smith.bat`. First run installs the .NET 8 SDK via winget if missing, builds, then launches him.
+Or manually: `dotnet build -c Release` then run `bin\Release\net8.0-windows\MrSmithPet.exe`.
 
 ## Controls
-- Drag him = pick him up (legs dangle); release = he drops.
-- Click him = menu: wear items (pink cat headphones, top hat, sunglasses) or mess with him (poke, feather, throw ball).
+- Drag him = pick him up (legs dangle); release = he hops down.
+- Click him (or right-click) = menu: wear items (pink cat headphones, top hat, sunglasses) or mess with him (poke, feather, throw ball). Quit is in the menu.
+- Clicks on empty space go straight through to whatever is underneath.
 
-## Browser preview (no Electron)
-`npm run preview` then open http://localhost:8080/index.html
+## Layout
+- `Geo.cs` - flat-shaded low-poly primitives + pivot `Node`.
+- `Smith.cs` - the procedural placeholder model and its rig (Root, Body, Torso, Head, Eyes, HeadSlot, EyesSlot, ArmL/R, LegL/R).
+- `Items.cs` - item list. Wear items return a `Model3DGroup` placed in the head/eyes slot; use items run `Run(IPet)`.
+- `MainWindow.xaml(.cs)` - window, camera, behaviour (wander/idle/held), animation, menu.
 
 ## Swapping in the Blender model
-`src/model.js` builds a procedural placeholder. Export a `.glb` whose nodes are named
-`root, body, torso, head, eyes, headSlot, eyesSlot, armL, armR, legL, legR` (arms/legs pivot at shoulder/hip)
-and use `loadModel(url)` in `src/main.js` instead of `buildMrSmith()`.
-
-## Adding items
-Add an entry to `ITEMS` in `src/items.js`: `wear` items return a mesh from `build()` placed in `headSlot`/`eyesSlot`;
-`use` items run `run(pet)` with `pet.react(name)`, `pet.say(text)`, `pet.throwBall()`.
+Export Blender to `.obj`/`.xaml`/`.glb` and load it as a `Model3DGroup` (e.g. with HelixToolkit) using the same part names,
+then replace `Smith` with a loader that fills the same `Node` fields. Keep arm/leg pivots at shoulder/hip.

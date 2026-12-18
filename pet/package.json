@@ -1,9 +1,0 @@
-{
-  "name": "mr-smith-pet",
-  "version": "0.1.0",
-  "description": "Mr Smith - a low-poly chibi desktop pet",
-  "main": "main.js",
-  "scripts": { "start": "electron .", "preview": "python3 -m http.server 8080" },
-  "dependencies": { "three": "^0.170.0" },
-  "devDependencies": { "electron": "^33.0.0" }
-}
