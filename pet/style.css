@@ -1,0 +1,12 @@
+html, body { margin: 0; width: 260px; height: 260px; overflow: hidden; background: transparent; user-select: none; font-family: system-ui, sans-serif; }
+#c { position: absolute; inset: 0; width: 260px; height: 260px; }
+#bubble { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); background: #fff; border: 2px solid #222; border-radius: 10px; padding: 2px 8px; font-size: 12px; font-weight: 700; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
+#bubble.show { opacity: 1; }
+#menu { position: absolute; left: 6px; top: 6px; width: 248px; background: rgba(30,30,40,.92); border-radius: 12px; padding: 6px; color: #fff; font-size: 11px; box-sizing: border-box; }
+#menu.hidden { display: none; }
+#menu h4 { margin: 4px 4px 2px; font-size: 10px; text-transform: uppercase; opacity: .6; letter-spacing: .08em; }
+#menu .row { display: flex; flex-wrap: wrap; gap: 4px; }
+#menu button { flex: 1 1 70px; background: #3a3a4c; color: #fff; border: 0; border-radius: 8px; padding: 5px 4px; cursor: pointer; font-size: 11px; }
+#menu button:hover { background: #55556e; }
+#menu button.on { background: #ff7ab8; }
+#menu button.quit { background: #5a2a2a; }
