@@ -6,6 +6,8 @@ Low-poly chibi desktop pet (Electron + Three.js). Always on top, ~80px tall, til
 ```bash
 cd pet && npm install && npm start
 ```
+Windows: double-click `run-mr-smith.bat` (installs on first run, then launches without a console window).
+
 Tray icon -> Quit (or click him -> Quit).
 
 ## Controls
